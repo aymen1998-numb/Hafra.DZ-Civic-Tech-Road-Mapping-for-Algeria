@@ -7,12 +7,15 @@
 'use strict';
 
 // ══════════════════════════════════════════════════════════════════════════════
-//  ⚙️  CONFIG — Edit these two lines after creating your Supabase project
 // ══════════════════════════════════════════════════════════════════════════════
-const SUPABASE_URL      = 'https://YOUR_PROJECT_REF.supabase.co';
-const SUPABASE_ANON_KEY = 'YOUR_ANON_KEY_HERE';
+//  ⚙️  CONFIG — Edit these two lines with your actual Supabase credentials
 // ══════════════════════════════════════════════════════════════════════════════
+const SUPABASE_URL      = 'https://your-project-id.supabase.co'; // <— Replace this
+const SUPABASE_ANON_KEY = 'your-actual-anon-key-here';           // <— Replace this
 
+// Connect to Supabase using the global 'supabase' object from the CDN
+const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+// ══════════════════════════════════════════════════════════════════════════════
 // ── SECURITY: XSS-safe DOM helpers ───────────────────────────────────────────
 /** Escape a string for safe insertion as text content. */
 function esc(str) {
