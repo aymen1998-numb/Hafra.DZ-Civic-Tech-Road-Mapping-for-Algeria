@@ -1,21 +1,11 @@
-/**
- * hafra.dz — app.js
- * All user-supplied content is rendered via DOM text nodes (never innerHTML).
- * Input is sanitised and rate-limited client-side; server enforces RLS + CHECK.
- */
+// 1. Setup your credentials
+const SUPABASE_URL      = 'https://your-project-id.supabase.co'; 
+const SUPABASE_ANON_KEY = 'your-actual-anon-key-here';           
 
-'use strict';
-
-// ══════════════════════════════════════════════════════════════════════════════
-// ══════════════════════════════════════════════════════════════════════════════
-//  ⚙️  CONFIG — Edit these two lines with your actual Supabase credentials
-// ══════════════════════════════════════════════════════════════════════════════
-const SUPABASE_URL      = 'https://your-project-id.supabase.co'; // <— Replace this
-const SUPABASE_ANON_KEY = 'your-actual-anon-key-here';           // <— Replace this
-
-// Connect to Supabase using the global 'supabase' object from the CDN
+// 2. Connect to Supabase (Only do this ONCE)
 const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-// ══════════════════════════════════════════════════════════════════════════════
+
+// 3. DO NOT repeat the "const _supabase" line below this point.
 // ── SECURITY: XSS-safe DOM helpers ───────────────────────────────────────────
 /** Escape a string for safe insertion as text content. */
 function esc(str) {
